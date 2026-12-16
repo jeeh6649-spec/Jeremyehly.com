@@ -333,12 +333,19 @@ section.block { padding: 52px 0; border-top: 1px solid var(--lg); }
 .film-video { border: 1px solid var(--lg); background: #000; }
 .film-video video { width: 100%; display: block; aspect-ratio: 16/9; }
 
-/* == AI Leadership: workshop lecture hero photo == */
-.lecture-hero { margin: 0 -8vw 12px; }
-.lecture-hero img { width: 100%; aspect-ratio: 1536/683; object-fit: cover; display: block; }
+/* == AI Leadership: conference photograph == */
+.lecture-hero { padding: 0; margin-bottom: 24px; }
+.lecture-hero img { display: block; width: 100%; height: auto; }
+.lecture-hero figcaption {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 4px 20px; margin-top: 12px; color: var(--b); font-size: 14px;
+}
+.lecture-hero .lecture-credit { font-size: 12px; }
+@media (max-width: 1279px) { .lecture-hero figcaption { margin-inline: 6vw; } }
+@media (max-width: 767px) { .lecture-hero figcaption { margin-inline: 5vw; } }
 @media (max-width: 700px) {
-  .lecture-hero { margin-left: 0; margin-right: 0; }
-  .lecture-hero img { aspect-ratio: 16/9; }
+  .lecture-hero { padding-inline: 5vw; }
+  .lecture-hero figcaption { margin-inline: 0; }
 }
 
 /* == hero slideshow, strongest image per project, click through to the project below == */

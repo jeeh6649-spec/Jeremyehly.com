@@ -6,6 +6,12 @@ He argues that AI literacy is becoming part of design literacy, but that integra
 
 He created CU Boulder's first generative AI design course, *Generative Design with AI*, bringing students from architecture, environmental product design, landscape architecture, and related disciplines into a shared investigation of text, image, geometry, fabrication, video, and AI-assisted coding. The course foregrounds taste, bias, labor, environmental cost, intellectual property, and the decisions designers should retain for themselves.
 
+## Conference Presentation
+
+I presented [Friction by Design | Where Slowness Belongs in an AI-Assisted Practice](https://jeremyehly.com/resources/friction/) at AIA Colorado's Practice + Design Conference in Keystone, Colorado, on November 12, 2026. I asked where AI saves architects time and where slowing down helps us see a better design.
+
+[Design Track, 1 AIA LU](https://aiacolorado.org/breakout-series-1/). Conference photograph: Amp Media, Denver.
+
 ## Institutional Leadership
 
 + Boulder Faculty Assembly AI Working Group

@@ -1,13 +1,17 @@
+---
+layout: null
+title: Friction by Design
+seo_title: Friction by Design | AIA Colorado Talk Resources
+description: "Explore the readings, videos, and design exercise from Friction by Design, my talk at AIA Colorado's 2026 Practice + Design Conference in Keystone."
+social_image: /ai-leadership/media/workshop-lecture-hero.webp
+social_image_alt: Jeremy Ehly presenting Friction by Design at AIA Colorado's 2026 Practice + Design Conference. Photo by Amp Media, Denver.
+---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Friction by Design | Resources + conversation</title>
-<meta name="description" content="Sources, videos and a demonstration workflow for the Friction by Design talk at AIA Colorado 2026.">
-<link rel="canonical" href="https://jeremyehly.com/resources/friction/">
-<meta property="og:title" content="Friction by Design | Resources + conversation">
-<meta property="og:description" content="Sources, videos and a demonstration workflow for the Friction by Design talk at AIA Colorado 2026.">
+{% include seo.html %}
 <style>
 /* Layout | one narrow column read on a phone from a QR code. A filled ink circle marks a video,
    an outlined ring marks everything else. Videos first, then the demonstration, then reading, then a way to reply. */
@@ -85,7 +89,7 @@ nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:28px;padding-bottom:22p
   </div>
   <h1>Friction by Design</h1>
   <p class="sub">Where Slowness Belongs in an AI-Assisted Practice</p>
-  <p class="lead">The conversation continues here. Revisit the sources, explore the tools, and share what you want to protect in your own design practice.</p>
+  <p class="lead">When AI saves us time, which parts of designing are still worth doing slowly? I asked that question at AIA Colorado's Practice + Design Conference in Keystone on <time datetime="2026-11-12">November 12, 2026</time>. Here are the sources and the design exercise I shared.</p>
 
   <nav aria-label="Resources"><a href="#watch">Watch</a><a href="#critique">The demonstration</a><a href="#read">Read</a><a href="#tools">Tools</a><a href="#reach">Get in touch</a></nav>
   <section aria-labelledby="watch">
@@ -250,7 +254,7 @@ nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:28px;padding-bottom:22p
 
   <footer>
     <p><b>Jeremy Ehly</b> | Associate Teaching Professor, ENVD, CU Boulder</p>
-    <p>AIA Colorado 2026 | Keystone | 11.12.2026</p>
+    <p><a href="../../ai-leadership/">AI Leadership</a> | <a href="https://aiacolorado.org/breakout-series-1/">AIA Colorado session</a> | Design Track, 1 LU</p>
   </footer>
 </div>
 
@@ -269,7 +273,7 @@ nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:28px;padding-bottom:22p
     var email=document.getElementById("email").value.trim();
     var body=message.value.trim()+(name?"\n\nName: "+name:"")+(email?"\nReply email: "+email:"");
     st.textContent="Your email draft is ready. Send it from your email app. If no app opens, use the email link below; your message stays here.";
-    window.location.href="mailto:Jeremy.Ehly@colorado.edu?subject="+encodeURIComponent("Friction by Design — continuing the conversation")+"&body="+encodeURIComponent(body);
+    window.location.href="mailto:Jeremy.Ehly@colorado.edu?subject="+encodeURIComponent("Friction by Design | continuing the conversation")+"&body="+encodeURIComponent(body);
   });
 })();
 </script>
