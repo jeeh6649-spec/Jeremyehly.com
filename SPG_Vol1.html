@@ -1,0 +1,80 @@
+---
+layout: null
+permalink: /SPG_Vol1.html
+title: Private edition
+noindex: true
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Private edition</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+body{display:grid;place-items:center;min-height:100vh;min-height:100svh;background:#f4f3f0;padding:24px}
+main{max-width:390px;width:100%}
+h1{font:800 clamp(34px,7vw,48px)/1 Gilroy,sans-serif;letter-spacing:-.045em}
+p{margin:14px 0 22px;font-size:18px;line-height:1.32}
+label{font-size:14px;font-weight:800}
+input,button{display:block;width:100%;border:1px solid var(--k);border-radius:0;padding:14px 16px}
+input{font:20px monospace;letter-spacing:.06em;margin:5px 0 12px}
+button{background:var(--k);color:white;font:800 17px Gilroy,sans-serif;cursor:pointer}
+progress{width:100%;accent-color:var(--k)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Private edition</h1>
+<p role="status" id="notice">Enter the code printed below the address on your card, or scan the QR code.</p>
+<form id="access">
+<label for="code">Access code</label>
+<input id="code" required autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx" aria-describedby="notice">
+<button type="submit">Open the guide →</button>
+</form>
+<progress hidden aria-label="Opening the guide"></progress>
+<noscript>Turn on JavaScript to open your copy.</noscript>
+</main>
+<script>
+(()=>{
+ const form=document.querySelector('#access'), input=document.querySelector('#code');
+ const notice=document.querySelector('#notice'),progress=document.querySelector('progress');
+ const sealed=Uint8Array.from(atob('y9nXGpTqxhgroF4kVv6/Ag8XZE5hNvw+dKF0zPHSbKdgPMtxdt/1HhP7QihxYQeSw8sdrMfKZ9rlC0kxhgtkKUQ11/anbwvhJkup5w=='),c=>c.charCodeAt(0));
+ const normalize=value=>value.toLowerCase().replace(/[\s-]/g,'');
+ function retry(message){
+  progress.hidden=true;form.hidden=false;notice.textContent=message;input.focus();input.select();
+ }
+ async function openGuide(value,route=''){
+  const code=normalize(value);
+  if(!/^[a-z2-9]{12}$/.test(code))return retry('Enter all 12 characters from your card. The dashes are optional.');
+  if(!crypto.subtle)return retry('Please open the secure HTTPS address in a current browser.');
+  form.hidden=true;progress.hidden=false;notice.textContent='Opening your copy…';
+  let key;
+  try{
+   const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+   const wrappingKey=await crypto.subtle.deriveKey({name:'PBKDF2',salt:sealed.slice(0,16),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['unwrapKey']);
+   key=await crypto.subtle.unwrapKey('raw',sealed.slice(28),wrappingKey,{name:'AES-GCM',iv:sealed.slice(16,28)},'AES-GCM',false,['decrypt']);
+  }catch{return retry('That code didn’t match. Check the letters and numbers on your card.')}
+  let source;
+  try{
+   const result=await fetch('/folio-4b2cf054f3e481b67e/edition.bin',{cache:'no-cache'});
+   if(!result.ok)throw Error();
+   const data=new Uint8Array(await result.arrayBuffer());
+   source=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12)));
+  }catch{return retry('Your copy could not be loaded. Check your connection and try again.')}
+  history.replaceState(null,'','#'+code.match(/.{4}/g).join('-')+route);
+  document.open();document.write(source);document.close();
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();openGuide(input.value)});
+ window.addEventListener('hashchange',()=>location.reload(),{once:true});
+ const [token,...rest]=location.hash.slice(1).split('/');
+ if(token)openGuide(token,rest.length?'/'+rest.join('/'):'');
+})();
+</script>
+</body>
+</html>
