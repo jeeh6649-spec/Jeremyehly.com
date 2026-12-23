@@ -23,7 +23,7 @@ sitemap: false
  let source;
  try{
   const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
-  const result=await fetch('./edition.bin');
+  const result=await fetch('./edition.bin',{cache:'no-cache'});
   if(!result.ok)throw Error();
   const data=new Uint8Array(await result.arrayBuffer());
   source=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12)));
