@@ -1,0 +1,36 @@
+---
+layout: null
+title: Private edition
+seo_title: Private edition
+description: "A private edition for invited readers. To open your copy, follow the complete link you received or scan the code on your card."
+social_image: /apple-touch-icon.png
+social_image_alt: "Jeremy Ehly monogram"
+noindex: true
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
+<title>Private edition</title><link rel="icon" href="data:,">
+<style>body{display:grid;place-content:center;text-align:center;min-height:95vh;margin:0;padding:0 2em;background:#f4f3f0;color:#191918;font:1rem/1.55 system-ui}h1{font-size:1.6rem;margin:0;letter-spacing:-.04em}p{max-width:26em}progress{accent-color:#1f756f}</style>
+</head><body><main><h1>Private edition</h1><p role="status">Scan the card or open the complete link to read this edition.</p><progress hidden aria-label="Opening"></progress></main>
+<script>
+(async()=>{
+ window.addEventListener('hashchange',()=>location.reload(),{once:true});
+ const token=location.hash.slice(1).split('/')[0];
+ if(!/^[A-Za-z0-9_-]{43}$/.test(token))return;
+ const status=document.querySelector('p'),progress=document.querySelector('progress');
+ status.textContent='Opening your copy…';progress.hidden=false;
+ let source;
+ try{
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  const result=await fetch('./edition.bin');
+  if(!result.ok)throw Error();
+  const data=new Uint8Array(await result.arrayBuffer());
+  source=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12)));
+ }catch(e){
+  status.textContent='This copy could not be opened. Check your connection and try scanning the card again in Safari or Chrome.';
+  progress.hidden=true;return
+ }
+ document.open();document.write(source);document.close();
+})();
+</script></body></html>
